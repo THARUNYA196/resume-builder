@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder | Create Professional Resumes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-file-alt"></i> Resume Builder Pro</h1>
+            <p class="subtitle">Create a professional resume in minutes. Free & Easy to use!</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Input Form Section -->
+            <div class="form-section">
+                <div class="form-tabs">
+                    <button class="tab-btn active" data-tab="personal">Personal Info</button>
+                    <button class="tab-btn" data-tab="education">Education</button>
+                    <button class="tab-btn" data-tab="experience">Experience</button>
+                    <button class="tab-btn" data-tab="skills">Skills</button>
+                    <button class="tab-btn" data-tab="preview">Preview</button>
+                </div>
+
+                <div class="form-content">
+                    <!-- Personal Information Tab -->
+                    <div class="tab-pane active" id="personal-tab">
+                        <h2><i class="fas fa-user"></i> Personal Information</h2>
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" placeholder="John Doe">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="jobTitle">Job Title</label>
+                                <input type="text" id="jobTitle" placeholder="Software Developer">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" placeholder="john.doe@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" rows="2" placeholder="123 Main St, City, Country"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="summary">Professional Summary</label>
+                            <textarea id="summary" rows="4" placeholder="Experienced professional with..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="linkedin">LinkedIn Profile</label>
+                            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/username">
+                        </div>
+                    </div>
+
+                    <!-- Education Tab -->
+                    <div class="tab-pane" id="education-tab">
+                        <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                        <div id="education-container">
+                            <div class="education-item">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Degree *</label>
+                                        <input type="text" class="education-degree" placeholder="Bachelor of Science">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Major</label>
+                                        <input type="text" class="education-major" placeholder="Computer Science">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Institution *</label>
+                                        <input type="text" class="education-institution" placeholder="University Name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Graduation Year</label>
+                                        <input type="number" class="education-year" placeholder="2020">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Achievements</label>
+                                    <textarea class="education-achievements" rows="2" placeholder="GPA: 3.8, Honors, etc."></textarea>
+                                </div>
+                                <button class="btn-delete remove-education">Remove</button>
+                            </div>
+                        </div>
+                        <button id="add-education" class="btn-secondary"><i class="fas fa-plus"></i> Add Another Education</button>
+                    </div>
+
+                    <!-- Experience Tab -->
+                    <div class="tab-pane" id="experience-tab">
+                        <h2><i class="fas fa-briefcase"></i> Work Experience</h2>
+                        <div id="experience-container">
+                            <div class="experience-item">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Job Title *</label>
+                                        <input type="text" class="experience-title" placeholder="Software Engineer">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Company *</label>
+                                        <input type="text" class="experience-company" placeholder="Tech Company Inc.">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Start Date</label>
+                                        <input type="text" class="experience-start" placeholder="Jan 2020">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>End Date</label>
+                                        <input type="text" class="experience-end" placeholder="Present">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Responsibilities</label>
+                                    <textarea class="experience-description" rows="3" placeholder="- Developed web applications..."></textarea>
+                                    <small>Use bullet points (start with - or •)</small>
+                                </div>
+                                <button class="btn-delete remove-experience">Remove</button>
+                            </div>
+                        </div>
+                        <button id="add-experience" class="btn-secondary"><i class="fas fa-plus"></i> Add Another Experience</button>
+                    </div>
+
+                    <!-- Skills Tab -->
+                    <div class="tab-pane" id="skills-tab">
+                        <h2><i class="fas fa-tools"></i> Skills</h2>
+                        <div class="form-group">
+                            <label>Add Skill</label>
+                            <div class="skill-input">
+                                <input type="text" id="skill-input" placeholder="e.g., JavaScript, Project Management">
+                                <button id="add-skill" class="btn-small">Add</button>
+                            </div>
+                            <small>Click on a skill to remove it</small>
+                        </div>
+                        <div class="skills-container" id="skills-container">
+                            <div class="skill-tag">HTML5</div>
+                            <div class="skill-tag">CSS3</div>
+                            <div class="skill-tag">JavaScript</div>
+                            <div class="skill-tag">React</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Languages</label>
+                            <div class="skill-input">
+                                <input type="text" id="language-input" placeholder="e.g., English, Spanish">
+                                <button id="add-language" class="btn-small">Add</button>
+                            </div>
+                        </div>
+                        <div class="skills-container" id="languages-container">
+                            <div class="skill-tag">English (Fluent)</div>
+                            <div class="skill-tag">Spanish (Intermediate)</div>
+                        </div>
+                    </div>
+
+                    <!-- Preview Tab -->
+                    <div class="tab-pane" id="preview-tab">
+                        <h2><i class="fas fa-eye"></i> Resume Preview</h2>
+                        <p>Your resume will appear here. Fill in the previous sections first.</p>
+                        <div class="preview-controls">
+                            <button id="download-pdf" class="btn-primary">
+                                <i class="fas fa-download"></i> Download as PDF
+                            </button>
+                            <button id="print-resume" class="btn-secondary">
+                                <i class="fas fa-print"></i> Print Resume
+                            </button>
+                            <button id="save-template" class="btn-secondary">
+                                <i class="fas fa-save"></i> Save Template
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <button id="prev-btn" class="btn-secondary">Previous</button>
+                    <button id="next-btn" class="btn-primary">Next</button>
+                </div>
+            </div>
+
+            <!-- Live Preview Section -->
+            <div class="preview-section">
+                <div class="preview-header">
+                    <h2>Live Preview</h2>
+                    <div class="template-selector">
+                        <label>Template:</label>
+                        <select id="template-select">
+                            <option value="modern">Modern</option>
+                            <option value="classic">Classic</option>
+                            <option value="creative">Creative</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="resume-preview" id="resume-preview">
+                    <!-- Resume will be generated here by JavaScript -->
+                    <div class="resume-template modern">
+                        <div class="resume-header">
+                            <h1 id="preview-name">John Doe</h1>
+                            <h3 id="preview-title">Software Developer</h3>
+                            <div class="contact-info">
+                                <span id="preview-phone">+1 (555) 123-4567</span>
+                                <span id="preview-email">john.doe@example.com</span>
+                                <span id="preview-address">123 Main St, City, Country</span>
+                                <span id="preview-linkedin">linkedin.com/in/johndoe</span>
+                            </div>
+                        </div>
+                        
+                        <div class="resume-section">
+                            <h2><i class="fas fa-user"></i> Professional Summary</h2>
+                            <p id="preview-summary">Experienced software developer with 5+ years in web development...</p>
+                        </div>
+                        
+                        <div class="resume-section">
+                            <h2><i class="fas fa-briefcase"></i> Work Experience</h2>
+                            <div id="preview-experience">
+                                <div class="experience-item">
+                                    <h3>Software Engineer</h3>
+                                    <h4>Tech Company Inc. | Jan 2020 - Present</h4>
+                                    <ul>
+                                        <li>Developed web applications using React and Node.js</li>
+                                        <li>Collaborated with cross-functional teams</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="resume-section">
+                            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                            <div id="preview-education">
+                                <div class="education-item">
+                                    <h3>Bachelor of Science in Computer Science</h3>
+                                    <h4>University Name | 2020</h4>
+                                    <p>GPA: 3.8, Magna Cum Laude</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="resume-section">
+                            <h2><i class="fas fa-tools"></i> Skills</h2>
+                            <div id="preview-skills">
+                                <span class="skill-tag">HTML5</span>
+                                <span class="skill-tag">CSS3</span>
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">React</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Resume Builder Pro &copy; 2024 | All data is stored locally in your browser</p>
+            <div class="footer-links">
+                <button id="reset-all" class="btn-delete"><i class="fas fa-trash"></i> Reset All</button>
+                <button id="export-data" class="btn-secondary"><i class="fas fa-file-export"></i> Export Data</button>
+                <button id="import-data" class="btn-secondary"><i class="fas fa-file-import"></i> Import Data</button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Instructions Modal -->
+    <div class="modal" id="instructions-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>How to Use Resume Builder</h2>
+            <ol>
+                <li>Fill in your personal information in the first tab</li>
+                <li>Add your education details (you can add multiple entries)</li>
+                <li>Add your work experience</li>
+                <li>Add your skills and languages</li>
+                <li>Preview your resume on the right side</li>
+                <li>Choose a template from the dropdown</li>
+                <li>Download as PDF or Print when ready</li>
+            </ol>
+            <p><strong>Tip:</strong> Your data is automatically saved in your browser!</p>
+            <button class="btn-primary" id="start-building">Start Building!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
